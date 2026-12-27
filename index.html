@@ -1,0 +1,3 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мили</title><p id="loading" role="status">Мили загружается…</p><script>
+(async()=>{try{const parts=await Promise.all(["mili-0.bin","mili-1.bin","mili-2.bin"].map(async name=>{const response=await fetch(name);if(!response.ok)throw Error(response.status);return response.arrayBuffer()}));const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream("gzip"));const app=await new Response(stream).text();document.open();document.write(app);document.close()}catch{document.getElementById("loading").textContent="Не удалось загрузить Мили. Обнови страницу."}})();
+</script></html>
